@@ -19,4 +19,8 @@ class Peserta extends Model
     public function pendaftarans() {
         return $this->hasMany(Pendaftaran::class, 'id_peserta', 'id_peserta');
     }
+
+    public function user() {
+        return $this->hasOne(User::class, 'id_peserta', 'id_peserta');
+    }
 }

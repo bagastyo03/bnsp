@@ -23,11 +23,19 @@ class PendaftaranController extends Controller
     public function store(Request $request) {
         $request->validate([
             'id_peserta' => 'required|exists:pesertas,id_peserta',
-            'kd_jurusan' => 'required|exists:jurusans,kd_jurusan',
             'tgl_daftar' => 'required|date',
             'status' => 'required|in:Aktif,Selesai,Batal'
         ]);
-        Pendaftaran::create($request->all());
+        
+        $peserta = Peserta::findOrFail($request->id_peserta);
+        
+        Pendaftaran::create([
+            'id_peserta' => $request->id_peserta,
+            'kd_jurusan' => $peserta->kd_jurusan,
+            'tgl_daftar' => $request->tgl_daftar,
+            'status'     => $request->status,
+        ]);
+        
         return redirect()->route('pendaftaran.index')->with('success', 'Pendaftaran berhasil ditambahkan');
     }
 
@@ -41,12 +49,20 @@ class PendaftaranController extends Controller
     public function update(Request $request, $id) {
         $request->validate([
             'id_peserta' => 'required|exists:pesertas,id_peserta',
-            'kd_jurusan' => 'required|exists:jurusans,kd_jurusan',
             'tgl_daftar' => 'required|date',
             'status' => 'required|in:Aktif,Selesai,Batal'
         ]);
+        
+        $peserta = Peserta::findOrFail($request->id_peserta);
         $pendaftaran = Pendaftaran::findOrFail($id);
-        $pendaftaran->update($request->all());
+        
+        $pendaftaran->update([
+            'id_peserta' => $request->id_peserta,
+            'kd_jurusan' => $peserta->kd_jurusan,
+            'tgl_daftar' => $request->tgl_daftar,
+            'status'     => $request->status,
+        ]);
+        
         return redirect()->route('pendaftaran.index')->with('success', 'Pendaftaran berhasil diubah');
     }
 
